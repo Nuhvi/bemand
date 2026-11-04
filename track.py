@@ -89,6 +89,18 @@ def load_series() -> pd.DataFrame:
     return out
 
 
+def last_valid(x: pd.Series) -> float:
+    """Last non-NaN value of a series.
+
+    The frame's tail is ragged by construction: ECB FX fixings run ahead of the
+    daily difficulty / market-price feed (``blockchain.info`` publishes with a
+    lag). The last few rows can therefore hold a basket value with NaN for the
+    crypto series, so a blind ``.iloc[-1]`` yields NaN whenever FX is the
+    freshest feed.
+    """
+    return float(x.dropna().iloc[-1])
+
+
 def annvol(x: pd.Series, w: int = VOL_WINDOW) -> float:
     rets = x.dropna().pct_change()          # each series on its own observed grid
     return float(rets.rolling(w).std().iloc[-1] * math.sqrt(365))
@@ -103,8 +115,8 @@ def freshness() -> tuple[str, str, str]:
 
 
 def build_status(law: dict, w: pd.DataFrame, diff_s: str, spot_s: str) -> str:
-    now = w["DBTC/USD"].iloc[-1]
-    spot = w["BTC/USD"].iloc[-1]
+    now = last_valid(w["DBTC/USD"])
+    spot = last_valid(w["BTC/USD"])
     v_unit = annvol(w["DBTC/USD"]) * 100
     v_basket = annvol(w["basket/USD"]) * 100
     return f"""\
@@ -194,7 +206,7 @@ def main() -> int:
     replace_block(STATUS_START, STATUS_END, build_status(law, w, diff_s, spot_s))
     chart = write_chart(law, w)
     print(f"[track] updated {README} (Status block) + {chart}")
-    print(f"[track] DBTC/USD now = ${w['DBTC/USD'].iloc[-1]:,.0f}  spot = ${w['BTC/USD'].iloc[-1]:,.0f}")
+    print(f"[track] DBTC/USD now = ${last_valid(w['DBTC/USD']):,.0f}  spot = ${last_valid(w['BTC/USD']):,.0f}")
     return 0
 
 

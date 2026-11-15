@@ -13,14 +13,14 @@ The law was fitted **once** (on the data that existed 2026-08-16) and is then im
 smoothing, reference date 2016-01-01. Only network difficulty and ECB FX move. Is it holding?
 
 <!-- dbtc:status:start -->
-_Updated 2026-11-04 11:50 UTC · data 2026-11-04 / spot 2026-11-04 · law set 2026-08-16_
+_Updated 2026-11-15 10:11 UTC · data 2026-11-15 / spot 2026-11-15 · law set 2026-08-16_
 
-1 DBTC = **$88,974** · spot BTC = $78,539 · Ƃ1.00 = $0.09
+1 DBTC = **$88,841** · spot BTC = $65,535 · Ƃ1.00 = $0.09
 
 ![track](out/track.png)
 
 _DBTC/USD realised volatility is ~**0.13%** (90d) — an order of magnitude calmer than the
-basket of fiat currencies it can be quoted in (basket/USD ~4.6%). The unit behaves like a near-fixed
+basket of fiat currencies it can be quoted in (basket/USD ~4.8%). The unit behaves like a near-fixed
 peg: it tracks spot's long-run level, but barely wiggles day to day._
 <!-- dbtc:status:end -->
 

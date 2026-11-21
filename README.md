@@ -13,22 +13,41 @@ The law was fitted **once** (on the data that existed 2026-08-16) and is then im
 smoothing, reference date 2016-01-01. Only network difficulty and ECB FX move. Is it holding?
 
 <!-- dbtc:status:start -->
-_Updated 2026-11-15 10:11 UTC · data 2026-11-15 / spot 2026-11-15 · law set 2026-08-16_
+_Updated 2026-11-21 14:21 UTC · data 2026-11-21 / spot 2026-11-21 · law set 2026-08-16_
 
-1 DBTC = **$88,841** · spot BTC = $65,535 · Ƃ1.00 = $0.09
+1 DBTC = **$88,716** · spot BTC = $60,219 · Ƃ1.00 = $0.09
 
 ![track](out/track.png)
 
 _DBTC/USD realised volatility is ~**0.13%** (90d) — an order of magnitude calmer than the
-basket of fiat currencies it can be quoted in (basket/USD ~4.8%). The unit behaves like a near-fixed
+basket of fiat currencies it can be quoted in (basket/USD ~4.7%). The unit behaves like a near-fixed
 peg: it tracks spot's long-run level, but barely wiggles day to day._
 <!-- dbtc:status:end -->
 
-_Regenerate with `python track.py` (`--force` re-downloads)._
+### Refreshing this block
+
+The tracker refreshes the stale feeds, rewrites only the text between the two status
+markers, and redraws `out/track.png`. Run it from the repository root:
+
+```bash
+./.venv/bin/python track.py
+```
+
+- The script writes only the block between `<!-- dbtc:status:start -->` and
+  `<!-- dbtc:status:end -->`. Keep both marker lines. The script stops if one marker is missing.
+- `--force` downloads every feed again. `--no-refresh` uses the cached feeds only.
+- The `data` and `spot` dates can be older than the update time. The feeds publish with a delay.
+- When a feed is offline, the script uses the cache and prints a warning. FX tries the ECB
+  XML before the cache, so a stale FX date in the warning is expected.
+- Keep `data/frozen_law.json`. Do not refit the law. If the file is missing, restore it
+  with `git checkout -- data/frozen_law.json`.
+- Commit `README.md`, `out/track.png`, and the changed files in `data/`.
+- If Matplotlib reports a cache directory error, set `MPLCONFIGDIR` to a writable directory.
 
 ## Contents
 
 - [Status](#status)
+  - [Refreshing this block](#refreshing-this-block)
 - [The idea](#the-idea)
 - [Units & notation: DBTC, Bemands, bems](#units--notation-dbtc-bemands-bems)
 - [Raw data (since 2009)](#raw-data-since-2009)

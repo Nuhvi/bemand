@@ -13,9 +13,9 @@ The law was fitted **once** (on the data that existed 2026-08-16) and is then im
 smoothing, reference date 2016-01-01. Only network difficulty and ECB FX move. Is it holding?
 
 <!-- dbtc:status:start -->
-_Updated 2026-11-21 14:21 UTC · data 2026-11-21 / spot 2026-11-21 · law set 2026-08-16_
+_Updated 2026-11-25 10:46 UTC · data 2026-11-25 / spot 2026-11-25 · law set 2026-08-16_
 
-1 DBTC = **$88,716** · spot BTC = $60,219 · Ƃ1.00 = $0.09
+1 DBTC = **$88,632** · spot BTC = $58,859 · Ƃ1.00 = $0.09
 
 ![track](out/track.png)
 
